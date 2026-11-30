@@ -23,6 +23,7 @@ add_subdirectory(thirdparty/glad)        #opengl loader
 add_subdirectory(thirdparty/glm)         #math
 add_subdirectory(thirdparty/assimp)      #loading 3D models, might come in handy
 add_subdirectory(thirdparty/stb_image)         #for loading images apparently
+add_subdirectory(thirdparty/imgui-docking)
 
 file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
@@ -52,4 +53,4 @@ target_sources("${CMAKE_PROJECT_NAME}" PRIVATE ${MY_SOURCES} "include/shader.h" 
 
 target_include_directories("${CMAKE_PROJECT_NAME}" PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/")
 
-target_link_libraries("${CMAKE_PROJECT_NAME}" PRIVATE glm glfw glad stb_image assimp)
+target_link_libraries("${CMAKE_PROJECT_NAME}" PRIVATE glm glfw glad stb_image assimp imgui)
